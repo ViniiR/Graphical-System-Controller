@@ -83,7 +83,7 @@ int main(void) {
         err = sd_bus_process(p_dbus, nullptr);
         if (err < 0) return fail_with_msg("Failed to process bus", p_dbus, err);
 
-        err = sd_bus_wait(p_dbus, 100);
+        err = sd_bus_wait(p_dbus, 1000000);
         if (err < 0) return fail_with_msg("Failed to wait for bus", p_dbus, err);
     }
 }
