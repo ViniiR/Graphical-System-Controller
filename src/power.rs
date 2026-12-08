@@ -14,6 +14,7 @@ pub fn handle_power(builder: &Builder, conn: &DBusConnection) -> Result<(), Hand
     let shutdown: Button = builder.get_object("shutdown-button")?;
     let reboot: Button = builder.get_object("reboot-button")?;
     let logout: Button = builder.get_object("logout-button")?;
+    let lock: Button = builder.get_object("lock-button")?;
 
     shutdown.connect_clicked(clone_as!(
         #[strong],
@@ -57,10 +58,25 @@ pub fn handle_power(builder: &Builder, conn: &DBusConnection) -> Result<(), Hand
             });
         }
     ));
+    lock.connect_clicked(clone_as!(
+        #[strong],
+        [conn],
+        move |_button| {
+            let conn = conn.clone();
+            glib::spawn_future_local(async move {
+                let res = dbus::Power::lock(&conn).await;
+
+                if let Err(e) = &res {
+                    g_warning!(None, "DBus call error: {e:?}");
+                }
+            });
+        }
+    ));
 
     shutdown.set_tooltip_text(Some("Shudown"));
     reboot.set_tooltip_text(Some("Reboot"));
     logout.set_tooltip_text(Some("Quit session"));
+    lock.set_tooltip_text(Some("Lock session"));
 
     Ok(())
 }

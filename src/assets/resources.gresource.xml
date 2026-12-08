@@ -5,6 +5,7 @@
         <file alias="scalable/status/system-shutdown-symbolic.svg">system-shutdown-symbolic.svg</file>
         <file alias="scalable/status/system-reboot-symbolic.svg">system-reboot-symbolic.svg</file>
         <file alias="scalable/status/system-log-out-symbolic.svg">system-log-out-symbolic.svg</file>
+        <file alias="scalable/status/system-lock-screen-symbolic.svg">system-lock-screen-symbolic.svg</file>
 
         <file alias="scalable/status/display-brightness-symbolic.svg">display-brightness-symbolic.svg</file>
 

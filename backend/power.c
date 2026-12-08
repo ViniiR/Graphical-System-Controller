@@ -28,10 +28,16 @@ const sd_bus_vtable POWER_VTABLE[] = {
         logout_handler,
         SD_BUS_VTABLE_UNPRIVILEGED
     ),
+    SD_BUS_METHOD_WITH_ARGS(
+        "Lock",
+        SD_BUS_NO_ARGS,
+        SD_BUS_NO_RESULT,
+        lock_handler,
+        SD_BUS_VTABLE_UNPRIVILEGED
+    ),
     SD_BUS_VTABLE_END
 };
 
-//
 //
 
 int reboot_handler(
@@ -80,6 +86,24 @@ int logout_handler(
             p_reterror,
             SD_BUS_ERROR_FAILED,
             "Failed to terminate session, Error: %s",
+            result.err_msg
+        );
+    }
+
+    return sd_bus_reply_method_return(p_msg, nullptr);
+}
+int lock_handler(
+    sd_bus_message *p_msg,
+    [[maybe_unused]] void *p_userdata,
+    sd_bus_error *p_reterror
+) {
+    ResultVoid result =
+        exec_command(nullptr, 0, "loginctl lock-session 2", "r");
+    if (result.variant == ERR) {
+        return sd_bus_error_setf(
+            p_reterror,
+            SD_BUS_ERROR_FAILED,
+            "Failed to lock session, Error: %s",
             result.err_msg
         );
     }

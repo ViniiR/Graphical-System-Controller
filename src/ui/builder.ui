@@ -87,6 +87,16 @@
                 </object>
                 </child>
                 <child>
+                <object class="GtkButton" id="lock-button">
+                    <property name="icon-name">system-lock-screen-symbolic</property>
+
+                    <style>
+                        <class name="power-button"/>
+                    </style>
+
+                </object>
+                </child>
+                <child>
                 <object class="GtkButton" id="logout-button">
                     <property name="icon-name">system-log-out-symbolic</property>
 

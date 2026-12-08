@@ -14,6 +14,9 @@ int shutdown_handler(
 int logout_handler(
     sd_bus_message *p_msg, void *p_userdata, sd_bus_error *p_reterror
 );
+int lock_handler(
+    sd_bus_message *p_msg, void *p_userdata, sd_bus_error *p_reterror
+);
 
 extern const sd_bus_vtable POWER_VTABLE[];
 

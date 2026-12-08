@@ -4,7 +4,7 @@ A system quick settings menu
 
 ## Showcase
 
-<img src="./assets/showcase3.png" alt="">
+<img src="./assets/showcase4.png" alt="">
 
 ## Requirements 
 

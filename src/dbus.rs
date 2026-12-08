@@ -59,6 +59,7 @@ impl Power {
     pub const SHUTDOWN: &str = "Shutdown";
     pub const REBOOT: &str = "Reboot";
     pub const LOGOUT: &str = "Logout";
+    pub const LOCK: &str = "Lock";
 
     pub fn shutdown(conn: &DBusConnection) -> DbusCallFuture {
         Self::build(conn, Self::SHUTDOWN, None, None)
@@ -68,6 +69,9 @@ impl Power {
     }
     pub fn logout(conn: &DBusConnection) -> DbusCallFuture {
         Self::build(conn, Self::LOGOUT, None, None)
+    }
+    pub fn lock(conn: &DBusConnection) -> DbusCallFuture {
+        Self::build(conn, Self::LOCK, None, None)
     }
 }
 
